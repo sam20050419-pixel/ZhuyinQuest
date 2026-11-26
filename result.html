@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>注音指法・今日結果</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F6F2}
+a{color:#1C1D21}a:hover{color:#2F6FDE}
+[hidden]{display:none !important}
+.card{background:#FFFFFF;border:1px solid #E4E2DB;border-radius:16px;padding:18px 22px;display:flex;flex-direction:column;gap:4px}
+.card .l{font-size:14px;color:#5E6168}
+.card .v{font-family:Inter,sans-serif;font-size:34px;font-weight:700}
+.fn{font-size:15px;color:#5E6168}
+.fn.weak-pinky{font-weight:700;color:#B85A0E}
+.fn.weak-ring{font-weight:700;color:#1F55B8}
+.bar{height:14px;border-radius:7px;background:#F1F0EB}
+.bar div{height:100%;border-radius:7px}
+.b-pinky{background:#D9701A}.b-ring{background:#2F6FDE}.b-middle,.b-index{background:#A9A69C}
+.num{font-family:Inter,sans-serif;font-weight:600;text-align:right;font-size:14px}
+.btn{min-height:44px;padding:0 20px;border-radius:12px;font-size:16px;display:inline-flex;align-items:center;text-decoration:none}
+</style>
+</head>
+<body>
+<div style="max-width: 1280px; min-height: 860px; margin: 0 auto; box-sizing: border-box; background: #F7F6F2; color: #1C1D21; font-family: 'Noto Sans TC', 'Inter', system-ui, sans-serif; padding: 36px 64px; display: flex; flex-direction: column; gap: 24px">
+
+<header style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div id="dateTxt" style="font-size: 15px; color: #5E6168; font-weight: 500"></div>
+<h1 id="headline" style="margin: 0; font-size: 40px; font-weight: 900"></h1>
+</div>
+<div style="display: flex; gap: 12px">
+<a id="practiceCta" href="practice.html" class="btn" style="border: 1px solid #E4E2DB; background: #FFFFFF; font-weight: 500"></a>
+<a href="index.html" class="btn" style="background: #1C1D21; color: #FFFFFF; font-weight: 700">回首頁</a>
+</div>
+</header>
+
+<div id="empty" hidden style="flex: 1; min-height: 400px; background: #FFFFFF; border: 1px dashed #CFCCC3; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center">
+<div style="font-size: 22px; font-weight: 700">今天還沒有紀錄</div>
+<div style="font-size: 16px; color: #5E6168">練完一段之後，這裡會顯示每根手指的正確率和速度。</div>
+</div>
+
+<div id="hasData" hidden style="display: flex; flex-direction: column; gap: 24px; flex: 1">
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px">
+<div class="card"><div class="l">沒看鍵盤的段落</div><div class="v" id="blind" style="color: #1F55B8"></div></div>
+<div class="card"><div class="l">今日練習時間</div><div class="v" id="time"></div></div>
+<div class="card"><div class="l">正確率</div><div class="v" id="acc"></div></div>
+<div class="card"><div class="l">速度（鍵/分）</div><div class="v" id="kpm"></div></div>
+<div class="card"><div class="l">弱指慢幾倍（越近 1 越好）</div><div class="v" id="ratio" style="color: #B85A0E"></div></div>
+</div>
+
+<div style="display: flex; gap: 20px; flex: 1; min-height: 0">
+<section aria-labelledby="fg-h" style="flex: 3; background: #FFFFFF; border: 1px solid #E4E2DB; border-radius: 20px; padding: 24px 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h2 id="fg-h" style="margin: 0; font-size: 19px; font-weight: 700">各手指正確率</h2>
+<div style="font-size: 13px; color: #5E6168">右欄：每鍵平均時間</div>
+</div>
+<div id="fingers" style="display: grid; grid-template-columns: 100px minmax(0, 1fr) 48px 72px; gap: 12px 14px; align-items: center"></div>
+</section>
+
+<section style="flex: 2; display: flex; flex-direction: column; gap: 16px">
+<div style="background: #1C1D21; color: #FFFFFF; border-radius: 20px; padding: 24px 28px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 19px; font-weight: 700">明天的重點</h2>
+<p id="tip" style="margin: 0; font-size: 16px; line-height: 1.7; color: #E4E4E7"></p>
+<div id="tipKeys" style="font-size: 26px; letter-spacing: 0.2em; font-weight: 500"></div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E4E2DB; border-radius: 20px; padding: 22px 28px; display: flex; flex-direction: column; gap: 12px; flex: 1">
+<h3 style="margin: 0; font-size: 17px; font-weight: 700">最近 7 天（分鐘）</h3>
+<div id="last7" style="flex: 1; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; align-items: end; min-height: 120px"></div>
+<div id="baseTxt" style="font-size: 13px; color: #5E6168"></div>
+</div>
+</section>
+</div>
+</div>
+
+</div>
+<script src="common.js"></script>
+<script>
+(function () {
+  const isWeak = (t) => t === 'pinky' || t === 'ring';
+  const d = load();
+  const days = d.days || {};
+  const now = new Date();
+  const rec = days[dkey(now)];
+  const hasData = !!(rec && rec.ok + rec.bad > 0);
+  const f = (rec && rec.f) || {};
+  let weakT = 0, weakN = 0, strongT = 0, strongN = 0;
+  let worst = null;
+  const ids = ['L5', 'L4', 'L3', 'L2', 'R2', 'R3', 'R4', 'R5'];
+  $('fingers').innerHTML = ids.map((id) => {
+    const F = FINGERS[id], x = f[id] || [0, 0, 0];
+    const tot = x[0] + x[1];
+    const a = tot ? x[0] / tot : 0;
+    if (isWeak(F.type)) { weakT += x[2]; weakN += x[0]; } else { strongT += x[2]; strongN += x[0]; }
+    if (tot >= 5 && (!worst || a < worst.a)) worst = { id, a };
+    return `<div class="fn ${isWeak(F.type) ? 'weak-' + F.type : ''}">${F.name}</div>` +
+      `<div class="bar"><div class="b-${F.type}" style="width: ${Math.round(a * 100)}%"></div></div>` +
+      `<div class="num">${tot ? Math.round(a * 100) + '%' : '—'}</div>` +
+      `<div class="num" style="color: #5E6168">${x[0] ? Math.round(x[2] / x[0]) + ' ms' : '—'}</div>`;
+  }).join('');
+  const ratioN = weakN && strongN && strongT ? (weakT / weakN) / (strongT / strongN) : null;
+  const wk = ['日', '一', '二', '三', '四', '五', '六'];
+  let bars = '';
+  for (let i = 6; i >= 0; i--) {
+    const x = new Date(now); x.setDate(now.getDate() - i);
+    const r = days[dkey(x)];
+    const m = r ? r.secs / 60 : 0;
+    const h = Math.max(4, Math.round(Math.min(m, 12) / 12 * 100)) + 'px';
+    const color = m >= 9 ? '#D9701A' : m > 0 ? '#F4C99B' : '#E4E2DB';
+    bars += `<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end">
+<div style="font-family: Inter, sans-serif; font-size: 12px; color: #5E6168">${r ? m.toFixed(0) : ''}</div>
+<div style="width: 100%; max-width: 28px; border-radius: 6px; background: ${color}; height: ${h}"></div>
+<div style="font-size: 12px; color: #5E6168">${i === 0 ? '今' : wk[x.getDay()]}</div></div>`;
+  }
+  $('last7').innerHTML = bars;
+  const tests = d.tests || [];
+  const t0 = tests[0];
+  const baseRatio = t0 && t0.strongMs ? t0.weakMs / t0.strongMs : null;
+  const W = worst ? FINGERS[worst.id] : null;
+  const tot = rec ? rec.ok + rec.bad : 0;
+
+  $('dateTxt').textContent = (now.getMonth() + 1) + ' 月 ' + now.getDate() + ' 日・連續 ' + streakOf(days) + ' 天';
+  $('headline').textContent = !hasData ? '今日結果' : rec.secs >= 540 ? '今天的 10 分鐘完成了' : '今天練了 ' + Math.max(1, Math.round(rec.secs / 60)) + ' 分鐘';
+  $('practiceCta').textContent = hasData ? '再練一次' : '開始練習';
+  $('empty').hidden = hasData;
+  $('hasData').hidden = !hasData;
+  $('time').textContent = rec ? Math.floor(rec.secs / 60) + ':' + String(rec.secs % 60).padStart(2, '0') : '0:00';
+  $('acc').textContent = tot ? Math.round((rec.ok / tot) * 100) + '%' : '—';
+  $('kpm').textContent = rec && rec.secs >= 10 ? String(Math.round((rec.ok / rec.secs) * 60)) : '—';
+  $('blind').textContent = rec && rec.blind && rec.blind[1] ? rec.blind[0] + ' / ' + rec.blind[1] : '—';
+  $('ratio').textContent = ratioN ? ratioN.toFixed(1) + ' 倍' : '—';
+  $('tip').textContent = W ? W.name + '今天正確率最低（' + Math.round(worst.a * 100) + '%）。明天練習時，按到這些鍵特別放慢、確認是' + W.name + '在按：' : '練多一點之後，這裡會找出你最弱的手指。';
+  $('tipKeys').textContent = W ? W.keys : '';
+  $('baseTxt').textContent = baseRatio ? '第一次測驗時弱指慢 ' + baseRatio.toFixed(1) + ' 倍' + (ratioN ? '，今天 ' + ratioN.toFixed(1) + ' 倍' : '') : '還沒做速度測驗，做一次就能追蹤進步。';
+})();
+</script>
+</body>
+</html>

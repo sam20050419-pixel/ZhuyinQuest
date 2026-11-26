@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>注音指法・首頁</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F6F2}
+a{color:#1C1D21}a:hover{color:#2F6FDE}
+.lv{flex:1 1 150px;min-width:0;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;border:1px solid #E4E2DB;background:#FFFFFF}
+.lv .n{font-family:Inter,sans-serif;font-size:13px;font-weight:700;color:#5E6168}
+.lv .t{font-size:16px;font-weight:700}
+.lv .s{font-size:18px;letter-spacing:2px;color:#D8D5CC}
+.lv .s b{color:#E8A317;font-weight:400}
+.lv.is-cur{background:#1C1D21;border-color:#1C1D21;color:#FFFFFF}
+.lv.is-cur .n{color:#D8D8DC}
+.lv.is-cur .s{color:#55565C}
+.lv.is-lock{background:#F1F0EB;color:#8A877F}
+.lv.is-lock .t{color:#6E6B63}
+.day{width:30px;height:30px;border-radius:50%;box-sizing:border-box}
+.day-none{border:2px dashed #CFCCC3}
+.day-part{background:#F4C99B}
+.day-full{background:#D9701A}
+.day-today{outline:2px solid #1C1D21;outline-offset:2px}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #F7F6F2; color: #1C1D21; font-family: 'Noto Sans TC', 'Inter', system-ui, sans-serif">
+<div style="max-width: 1120px; margin: 0 auto; padding: 32px 24px 64px; display: flex; flex-direction: column; gap: 36px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="width: 44px; height: 44px; border-radius: 12px; background: #1C1D21; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700">ㄓ</div>
+<div style="font-size: 20px; font-weight: 700; letter-spacing: 0.04em">注音指法</div>
+</div>
+<nav aria-label="主選單" style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 15px">
+<a href="index.html" style="padding: 10px 16px; border-radius: 999px; background: #FFFFFF; text-decoration: none; font-weight: 500; border: 1px solid #E4E2DB">今日練習</a>
+<a href="test.html" style="padding: 10px 16px; border-radius: 999px; text-decoration: none; color: #5E6168">速度測驗</a>
+<a href="result.html" style="padding: 10px 16px; border-radius: 999px; text-decoration: none; color: #5E6168">進度</a>
+</nav>
+</header>
+
+<section style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 24px">
+<div style="flex: 3 1 420px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div id="dayLabel" style="font-size: 15px; color: #5E6168; font-weight: 500"></div>
+<h1 style="margin: 0; font-size: 48px; line-height: 1.2; font-weight: 900">今天的 10 分鐘</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #3E4148">今天的關卡：<b id="curTitle"></b>。慢慢打、打對比打快重要，拿到 2 顆星就能解鎖下一關。</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="practice.html" style="display: inline-flex; align-items: center; gap: 12px; padding: 0 32px; min-height: 60px; border-radius: 14px; background: #1C1D21; color: #FFFFFF; text-decoration: none; font-size: 18px; font-weight: 700">開始闖關
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+</a>
+<a id="testCta" href="test.html" style="display: inline-flex; align-items: center; padding: 0 24px; min-height: 60px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E4E2DB; text-decoration: none; font-size: 16px; font-weight: 500"></a>
+</div>
+</div>
+<div style="flex: 2 1 300px; background: #FFFFFF; border: 1px solid #E4E2DB; border-radius: 20px; padding: 24px 28px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 14px">
+<div style="width: 56px; height: 56px; border-radius: 16px; background: #FCEBD9; color: #B85A0E; display: flex; align-items: center; justify-content: center">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 7-3 7-7 0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-3 3-5 5-5 8 0 4 3 7 7 7z"></path></svg>
+</div>
+<div>
+<div style="font-size: 14px; color: #5E6168">連續練習</div>
+<div style="font-size: 32px; font-weight: 900"><span id="streak" style="font-family: Inter, sans-serif"></span> 天</div>
+</div>
+</div>
+<div id="week" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; text-align: center; font-size: 13px; color: #5E6168"></div>
+<div style="font-size: 13px; color: #5E6168; line-height: 1.6">深橘＝練滿 9 分鐘以上，淺橘＝有練。每天至少 5 分鐘才算連續。</div>
+</div>
+</section>
+
+<section aria-labelledby="map-h" style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
+<h2 id="map-h" style="margin: 0; font-size: 20px; font-weight: 700">闖關地圖</h2>
+<div id="baselineTxt" style="font-size: 14px; color: #5E6168"></div>
+</div>
+<div id="levels" style="display: flex; flex-wrap: wrap; gap: 12px"></div>
+</section>
+
+<section aria-labelledby="eyes-h" style="background: #1C1D21; color: #FFFFFF; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 id="eyes-h" style="margin: 0; font-size: 20px; font-weight: 700">同時改掉「低頭看鍵盤」</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.7; color: #D8D8DC">看鍵盤和只用兩指是同一個問題：手指沒有固定位置，眼睛只好去找鍵。手指歸位後，眼睛才離得開鍵盤。</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+<div style="background: #2A2B30; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 16px; font-weight: 700">1　摸凸點歸位</div>
+<div style="font-size: 14px; line-height: 1.7; color: #D8D8DC">ㄑ（F）和 ㄨ（J）上有小凸點。開始前、打完一句，兩根食指都回到凸點，不用看也知道手在哪。</div>
+</div>
+<div style="background: #2A2B30; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 16px; font-weight: 700">2　看螢幕，不看手</div>
+<div style="font-size: 14px; line-height: 1.7; color: #D8D8DC">想不起位置就看螢幕上的鍵盤。提示會一段段變少：完整 → 只看手指 → 盲打。</div>
+</div>
+<div style="background: #2A2B30; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 16px; font-weight: 700">3　停 2 秒才給答案</div>
+<div style="font-size: 14px; line-height: 1.7; color: #D8D8DC">盲打時先回想位置，2 秒沒按才亮出提示。自己想起來的，記得比較牢。</div>
+</div>
+<div style="background: #2A2B30; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 16px; font-weight: 700">4　誠實回報</div>
+<div style="font-size: 14px; line-height: 1.7; color: #D8D8DC">每段結束回答有沒有低頭。沒看 +200 分，結果頁會記錄你做到幾段。</div>
+</div>
+</div>
+<div style="font-size: 14px; color: #B8B8BE">前兩週也可以拿條毛巾輕輕蓋住手和鍵盤，逼自己不看。</div>
+</section>
+
+<section aria-labelledby="plan-h" style="display: flex; flex-direction: column; gap: 16px">
+<h2 id="plan-h" style="margin: 0; font-size: 20px; font-weight: 700">每一關的 10 分鐘</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<div style="flex: 1 1 160px; background: #FFFFFF; border: 1px solid #E4E2DB; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; color: #5E6168">1 分鐘</div>
+<div style="font-size: 18px; font-weight: 700">① 歸位</div>
+<div style="font-size: 15px; line-height: 1.6; color: #3E4148">八指放上基準列，來回點按 ㄇㄋㄎㄑ ㄨㄜㄠㄤ</div>
+</div>
+<div style="flex: 3 1 200px; background: #FFFFFF; border: 1px solid #E4E2DB; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; color: #5E6168">3 分鐘</div>
+<div style="font-size: 18px; font-weight: 700">② 弱指單鍵</div>
+<div style="font-size: 15px; line-height: 1.6; color: #3E4148">只出現本關手指負責的鍵，螢幕會亮出要用哪一指</div>
+</div>
+<div style="flex: 4 1 220px; background: #FFFFFF; border: 1px solid #E4E2DB; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; color: #5E6168">4 分鐘</div>
+<div style="font-size: 18px; font-weight: 700">③ 聊天短語</div>
+<div style="font-size: 15px; line-height: 1.6; color: #3E4148">「沒問題」「慢慢來」「明天見」這類每天會打的話，挑用到本關手指的</div>
+</div>
+<div style="flex: 2 1 180px; background: #FFFFFF; border: 1px solid #E4E2DB; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; color: #5E6168">2 分鐘</div>
+<div style="font-size: 18px; font-weight: 700">④ 快打挑戰</div>
+<div style="font-size: 15px; line-height: 1.6; color: #3E4148">分數加倍，連擊越長分越高</div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="fmap-h" style="background: #FFFFFF; border: 1px solid #E4E2DB; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 id="fmap-h" style="margin: 0; font-size: 20px; font-weight: 700">每根手指負責的注音</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.7; color: #5E6168">只用食指和中指時，藍色、橘色這 17 個鍵都得靠手指「跨過去」按，這就是速度卡住的地方。</p>
+</div>
+<div style="display: grid; grid-template-columns: 96px minmax(0, 1fr) minmax(0, 1fr); gap: 10px 16px; align-items: center; font-size: 15px">
+<div></div>
+<div style="font-size: 14px; color: #5E6168; font-weight: 500">左手</div>
+<div style="font-size: 14px; color: #5E6168; font-weight: 500">右手</div>
+<div style="display: flex; align-items: center; gap: 8px; font-weight: 700; color: #B85A0E"><span style="width: 12px; height: 12px; border-radius: 4px; background: #D9701A"></span>小指</div>
+<div style="background: #FCEBD9; border-radius: 10px; padding: 10px 14px; font-size: 22px; letter-spacing: 0.18em; color: #6B3304">ㄅㄆㄇㄈ</div>
+<div style="background: #FCEBD9; border-radius: 10px; padding: 10px 14px; font-size: 22px; letter-spacing: 0.18em; color: #6B3304">ㄢㄦㄣㄤㄥ</div>
+<div style="display: flex; align-items: center; gap: 8px; font-weight: 700; color: #1F55B8"><span style="width: 12px; height: 12px; border-radius: 4px; background: #2F6FDE"></span>無名指</div>
+<div style="background: #DFEAFB; border-radius: 10px; padding: 10px 14px; font-size: 22px; letter-spacing: 0.18em; color: #163E85">ㄉㄊㄋㄌ</div>
+<div style="background: #DFEAFB; border-radius: 10px; padding: 10px 14px; font-size: 22px; letter-spacing: 0.18em; color: #163E85">ㄞㄟㄠㄡ</div>
+<div style="display: flex; align-items: center; gap: 8px; font-weight: 500; color: #5E6168"><span style="width: 12px; height: 12px; border-radius: 4px; background: #A9A69C"></span>中指</div>
+<div style="background: #F1F0EB; border-radius: 10px; padding: 10px 14px; font-size: 22px; letter-spacing: 0.18em; color: #3E4148">ˇㄍㄎㄏ</div>
+<div style="background: #F1F0EB; border-radius: 10px; padding: 10px 14px; font-size: 22px; letter-spacing: 0.18em; color: #3E4148">ㄚㄛㄜㄝ</div>
+<div style="display: flex; align-items: center; gap: 8px; font-weight: 500; color: #5E6168"><span style="width: 12px; height: 12px; border-radius: 4px; background: #CFCCC3"></span>食指</div>
+<div style="background: #F1F0EB; border-radius: 10px; padding: 10px 14px; font-size: 22px; letter-spacing: 0.12em; color: #3E4148">ˋㄓㄐㄔㄑㄕㄒㄖ</div>
+<div style="background: #F1F0EB; border-radius: 10px; padding: 10px 14px; font-size: 22px; letter-spacing: 0.12em; color: #3E4148">ˊ˙ㄗㄧㄘㄨㄙㄩ</div>
+</div>
+</section>
+
+</div>
+</div>
+<script src="common.js"></script>
+<script>
+(function () {
+  const d = load();
+  const days = d.days || {};
+  const levels = d.levels || {};
+  const unlocked = unlockedOf(levels);
+  const now = new Date();
+  const monday = new Date(now);
+  monday.setDate(now.getDate() - ((now.getDay() + 6) % 7));
+  const names = ['一', '二', '三', '四', '五', '六', '日'];
+  $('week').innerHTML = names.map((label, i) => {
+    const x = new Date(monday); x.setDate(monday.getDate() + i);
+    const rec = days[dkey(x)];
+    const c = !rec ? 'day-none' : rec.secs >= 540 ? 'day-full' : 'day-part';
+    return `<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><div class="day ${c}${dkey(x) === dkey(now) ? ' day-today' : ''}"></div>${label}</div>`;
+  }).join('');
+  const practiced = Object.keys(days).filter((k) => days[k].secs > 0).length;
+  const tests = d.tests || [];
+  const last = tests[tests.length - 1];
+  const ratio = last && last.strongMs ? (last.weakMs / last.strongMs).toFixed(1) : null;
+  $('dayLabel').textContent = practiced ? '已練習 ' + practiced + ' 天' : '第 1 天・從這裡開始';
+  $('curTitle').textContent = 'L' + (unlocked + 1) + ' ' + LEVEL_NAMES[unlocked];
+  $('testCta').textContent = last ? '重新測速度' : '先做 1 分鐘速度測驗';
+  $('streak').textContent = String(streakOf(days));
+  $('baselineTxt').textContent = last ? '起點測驗：' + last.cpm + ' 字/分' + (ratio ? '，弱指慢 ' + ratio + ' 倍' : '') : '還沒做速度測驗';
+  $('levels').innerHTML = LEVEL_NAMES.map((name, i) => {
+    const st = levels[i + 1] || 0;
+    const lock = i > unlocked;
+    const state = lock ? '未解鎖' : i === unlocked ? (st >= 2 ? '已過關' : '目前關卡') : '已過關';
+    const cls = lock ? 'is-lock' : i === unlocked ? 'is-cur' : '';
+    return `<div class="lv ${cls}"><div class="n">L${i + 1}・${state}</div><div class="t">${esc(name)}</div><div class="s"><b>${'★'.repeat(st)}</b>${'★'.repeat(3 - st)}</div></div>`;
+  }).join('');
+})();
+</script>
+</body>
+</html>

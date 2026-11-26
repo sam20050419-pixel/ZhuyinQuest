@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>注音指法・闖關練習</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F6F2}
+a{color:#1C1D21}a:hover{color:#2F6FDE}
+[hidden]{display:none !important}
+.key{width:66px;height:58px;box-sizing:border-box;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:1.5px solid transparent;border-bottom-width:4px;transition:transform .08s,background .08s}
+.key .zy{font-size:21px;font-weight:500;line-height:1}
+.key .lt{font-family:Inter,sans-serif;font-size:11px;font-weight:500;opacity:.75}
+.k-pinky{background:#FCEBD9;border-color:#F0C49A;border-bottom-color:#D9701A;color:#6B3304}
+.k-ring{background:#DFEAFB;border-color:#B5CDF3;border-bottom-color:#2F6FDE;color:#163E85}
+.k-middle{background:#F1F0EB;border-color:#E1DED6;border-bottom-color:#A9A69C;color:#3E4148}
+.k-index,.k-thumb{background:#FAF9F6;border-color:#E9E7E0;border-bottom-color:#CFCCC3;color:#3E4148}
+.k-pinky.is-target{background:#D9701A;border-color:#B85A0E;color:#FFFFFF;transform:translateY(-3px);box-shadow:0 8px 18px rgba(217,112,26,.35)}
+.k-ring.is-target{background:#2F6FDE;border-color:#1F55B8;color:#FFFFFF;transform:translateY(-3px);box-shadow:0 8px 18px rgba(47,111,222,.35)}
+.k-middle.is-target,.k-index.is-target,.k-thumb.is-target{background:#1C1D21;border-color:#000000;color:#FFFFFF;transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,0,0,.25)}
+.key.is-wrong{background:#F9DADA;border-color:#C23B3B;color:#8A1F1F}
+.ch{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 10px;border-radius:12px}
+.ch.gap{margin-left:22px}
+.ch .han{font-size:16px;color:#5E6168;min-height:22px}
+.ch .zys{display:flex;gap:2px;font-size:32px;font-weight:500}
+.c-done{color:#B4B1A8}
+.c-cur{color:#1C1D21;border-bottom:4px solid #1C1D21}
+.c-todo{color:#3E4148}
+.c-sp{color:#B4B1A8}
+.ch.is-cur{background:#FFFFFF;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.finger{min-width:72px;height:40px;padding:0 10px;box-sizing:border-box;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;border:1.5px solid #E4E2DB;background:#FFFFFF;color:#5E6168}
+.f-pinky.is-on{background:#D9701A;border-color:#D9701A;color:#FFFFFF}
+.f-ring.is-on{background:#2F6FDE;border-color:#2F6FDE;color:#FFFFFF}
+.f-middle.is-on,.f-index.is-on,.f-thumb.is-on{background:#1C1D21;border-color:#1C1D21;color:#FFFFFF}
+.chip{height:36px;padding:0 12px;border-radius:999px;border:1px solid #E4E2DB;background:#FFFFFF;color:#5E6168;font-size:14px;font-weight:500;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.chip.is-on{background:#1C1D21;border-color:#1C1D21;color:#FFFFFF}
+.chip.is-done{background:#F1F0EB;color:#3E4148}
+.chip .st{color:#C98A0B;letter-spacing:-1px}
+.chip.is-on .st{color:#F4C14E}
+.icon-btn{width:44px;height:44px;border-radius:12px;background:#FFFFFF;border:1px solid #E4E2DB;display:flex;align-items:center;justify-content:center;color:#1C1D21;cursor:pointer;padding:0;box-sizing:border-box}
+.icon-btn:disabled{opacity:.35;cursor:default}
+.typebox{width:100%;max-width:620px;height:52px;box-sizing:border-box;border-radius:14px;border:2px dashed #CFCCC3;background:#FFFFFF;text-align:center;font-family:inherit;font-size:16px;color:#3E4148;caret-color:transparent;cursor:pointer;outline:none}
+.typebox:focus{border-style:solid;border-color:#1C1D21}
+.typebox::placeholder{color:#5E6168}
+.link-btn{background:none;border:none;font-family:inherit;font-size:14px;color:#5E6168;text-decoration:underline;cursor:pointer;min-height:32px}
+.combo{font-family:Inter,sans-serif;font-weight:700;font-size:18px;color:#1C1D21}
+.combo.hot{color:#B85A0E}
+.btn{min-height:48px;padding:0 24px;border-radius:12px;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.btn-dark{background:#1C1D21;color:#FFFFFF;border:none}
+.btn-light{background:#FFFFFF;color:#1C1D21;border:1px solid #E4E2DB}
+.key.blank .zy,.key.blank .lt{visibility:hidden}
+.key.ghost{background:transparent;border-color:#E4E2DB;border-bottom-color:#E4E2DB;color:transparent;box-shadow:none;transform:none}
+.seg{display:flex;background:#FFFFFF;border:1px solid #E4E2DB;border-radius:12px;padding:3px;gap:2px}
+.seg button{min-height:38px;padding:0 12px;border:none;border-radius:9px;background:transparent;font-family:inherit;font-size:14px;color:#5E6168;cursor:pointer}
+.seg button.is-on{background:#1C1D21;color:#FFFFFF}
+.stat b{font-family:Inter,sans-serif;font-weight:700;color:#1C1D21;font-size:18px}
+</style>
+</head>
+<body>
+<div style="position: relative; max-width: 1280px; min-height: 860px; margin: 0 auto; box-sizing: border-box; background: #F7F6F2; color: #1C1D21; font-family: 'Noto Sans TC', 'Inter', system-ui, sans-serif; padding: 24px 48px; display: flex; flex-direction: column; gap: 18px">
+
+<header style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px">
+<a href="index.html" aria-label="回首頁" class="icon-btn">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg>
+</a>
+<div style="display: flex; align-items: center; gap: 4px; background: #FFFFFF; border: 1px solid #E4E2DB; border-radius: 12px; padding: 0 4px">
+<button type="button" id="prevBtn" class="icon-btn" style="border: none; width: 36px" aria-label="上一關"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<div id="levelTitle" style="min-width: 150px; text-align: center; font-weight: 700; font-size: 16px"></div>
+<button type="button" id="nextBtn" class="icon-btn" style="border: none; width: 36px" aria-label="下一關"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+</div>
+<div id="chips" style="display: flex; gap: 6px" aria-label="本關進度"></div>
+</div>
+<div style="display: flex; align-items: center; gap: 14px">
+<div style="display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 700; color: #B85A0E" title="連續練習天數">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 7-3 7-7 0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-3 3-5 5-5 8 0 4 3 7 7 7z"></path></svg>
+<span id="streakTxt"></span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: flex-end">
+<div style="font-size: 12px; color: #5E6168">本段剩餘</div>
+<div id="timeLeft" style="font-family: Inter, sans-serif; font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1"></div>
+</div>
+<button type="button" id="soundBtn" class="icon-btn"></button>
+<a href="result.html" class="btn btn-light" style="min-height: 44px; padding: 0 16px; font-size: 15px">結束</a>
+</div>
+</header>
+
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<div class="stat" style="display: flex; gap: 28px; align-items: center; font-size: 15px; color: #5E6168">
+<div>連擊 <span id="combo" class="combo"></span></div>
+<div>分數 <b id="score"></b></div>
+<div>正確率 <b id="accuracy"></b></div>
+<div>速度 <b id="speed"></b> 鍵/分</div>
+</div>
+<div style="display: flex; align-items: center; gap: 10px">
+<div style="font-size: 14px; color: #5E6168">鍵盤提示</div>
+<div id="seg" class="seg" role="group" aria-label="鍵盤提示程度"></div>
+</div>
+</div>
+
+<div id="line" style="display: flex; justify-content: center; gap: 6px; min-height: 96px; align-items: center"></div>
+
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+<input id="box" class="typebox" type="text" readonly aria-label="打字區：點一下後開始用鍵盤打">
+<div style="display: flex; align-items: center; gap: 16px; min-height: 32px">
+<div id="message" aria-live="polite" style="font-size: 16px; font-weight: 500"></div>
+<button type="button" id="skipBtn" class="link-btn">跳過這段</button>
+</div>
+</div>
+
+<div id="kb" style="display: flex; flex-direction: column; gap: 7px; align-items: center"></div>
+
+<div id="fingers" style="display: flex; justify-content: center; gap: 8px; align-items: center"></div>
+
+<button type="button" id="focusOverlay" hidden style="position: absolute; top: 84px; left: 0; right: 0; bottom: 0; z-index: 5; border: none; background: rgba(247, 246, 242, 0.9); cursor: pointer; font-family: inherit; color: #1C1D21; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px">
+<span id="focusTitle" style="font-size: 40px; font-weight: 900"></span>
+<span style="font-size: 18px; color: #3E4148">之後全程用鍵盤：打字，按空白鍵進下一段</span>
+<span style="font-size: 15px; color: #5E6168">記得先把輸入法切成英文（Shift）</span>
+</button>
+
+<div id="overlay" hidden style="position: absolute; inset: 0; z-index: 6; background: rgba(247, 246, 242, 0.92); display: flex; align-items: center; justify-content: center"></div>
+
+</div>
+<script src="common.js"></script>
+<script>
+const ROWS = [['1234567890-','0px'],['qwertyuiop','30px'],['asdfghjkl;','46px'],['zxcvbnm,./','74px']];
+const P = {
+  nihao:['你好','ㄋㄧˇ ㄏㄠˇ'], xiexie:['謝謝','ㄒㄧㄝˋ ㄒㄧㄝ˙'], meiwenti:['沒問題','ㄇㄟˊ ㄨㄣˋ ㄊㄧˊ'],
+  dengwo:['等我一下','ㄉㄥˇ ㄨㄛˇ ㄧ ㄒㄧㄚˋ'], daole:['我到了','ㄨㄛˇ ㄉㄠˋ ㄌㄜ˙'], wanan:['晚安','ㄨㄢˇ ㄢ'],
+  mingtian:['明天見','ㄇㄧㄥˊ ㄊㄧㄢ ㄐㄧㄢˋ'], chifan:['吃飯了嗎','ㄔ ㄈㄢˋ ㄌㄜ˙ ㄇㄚ˙'], haode:['好的','ㄏㄠˇ ㄉㄜ˙'],
+  buhaoyisi:['不好意思','ㄅㄨˋ ㄏㄠˇ ㄧˋ ㄙ'], zhende:['真的嗎','ㄓㄣ ㄉㄜ˙ ㄇㄚ˙'], lei:['今天好累','ㄐㄧㄣ ㄊㄧㄢ ㄏㄠˇ ㄌㄟˋ'],
+  nali:['你在哪裡','ㄋㄧˇ ㄗㄞˋ ㄋㄚˇ ㄌㄧˇ'], dengdeng:['等等','ㄉㄥˇ ㄉㄥˇ'], shoudao:['收到','ㄕㄡ ㄉㄠˋ'],
+  xinku:['辛苦了','ㄒㄧㄣ ㄎㄨˇ ㄌㄜ˙'], zhoumo:['週末見','ㄓㄡ ㄇㄛˋ ㄐㄧㄢˋ'], zouba:['我們走吧','ㄨㄛˇ ㄇㄣ˙ ㄗㄡˇ ㄅㄚ˙'],
+  xiangni:['好想你','ㄏㄠˇ ㄒㄧㄤˇ ㄋㄧˇ'], shengri:['生日快樂','ㄕㄥ ㄖˋ ㄎㄨㄞˋ ㄌㄜˋ'], manman:['慢慢來','ㄇㄢˋ ㄇㄢˋ ㄌㄞˊ'],
+  jiayou:['加油','ㄐㄧㄚ ㄧㄡˊ'], meiguanxi:['沒關係','ㄇㄟˊ ㄍㄨㄢ ㄒㄧˋ'], taihao:['太好了','ㄊㄞˋ ㄏㄠˇ ㄌㄜ˙'],
+  duia:['對啊','ㄉㄨㄟˋ ㄚ˙'], nine:['你呢','ㄋㄧˇ ㄋㄜ˙'], bangwo:['幫我','ㄅㄤ ㄨㄛˇ'], pengyou:['朋友','ㄆㄥˊ ㄧㄡˇ'],
+  fangbian:['方便嗎','ㄈㄤ ㄅㄧㄢˋ ㄇㄚ˙'], hen:['很棒','ㄏㄣˇ ㄅㄤˋ'], dianhua:['打電話給我','ㄉㄚˇ ㄉㄧㄢˋ ㄏㄨㄚˋ ㄍㄟˇ ㄨㄛˇ'],
+  duoshao:['多少錢','ㄉㄨㄛ ㄕㄠˇ ㄑㄧㄢˊ'], ershi:['二十分鐘後','ㄦˋ ㄕˊ ㄈㄣ ㄓㄨㄥ ㄏㄡˋ']
+};
+const LEVELS = [
+  { name: '左手小指', drill: 'qaz1aqza1qzaq', ph: ['meiwenti','manman','buhaoyisi','pengyou','chifan','mingtian','fangbian'] },
+  { name: '右手小指', drill: 'p;/0-p/;0p;-/', ph: ['wanan','bangwo','dengdeng','shengri','xinku','zhende','hen','ershi'] },
+  { name: '左手無名指', drill: '2wsxsw2xws2s', ph: ['nihao','daole','taihao','nine','duia','dianhua','dengwo'] },
+  { name: '右手無名指', drill: '9ol.lo9.ol.9', ph: ['xiangni','shoudao','jiayou','zhoumo','haode','lei','zouba'] },
+  { name: '數字排與聲調', drill: '1290-3467-921', ph: ['duoshao','ershi','xiexie','nali','meiguanxi','dianhua'] },
+  { name: '全指混合', drill: 'qaz;p/wsxol.2', ph: Object.keys(P) }
+];
+const STAGES = [{ label: '歸位', secs: 60 }, { label: '弱指單鍵', secs: 180 }, { label: '聊天短語', secs: 240 }, { label: '快打挑戰', secs: 120 }];
+const single = (s) => s.split('').map((k) => ({ han: '', keys: [k] }));
+const phraseItems = (ids) => {
+  const out = [];
+  ids.forEach((id) => {
+    const han = P[id][0], zs = P[id][1].split(' ');
+    han.split('').forEach((h, i) => out.push({ han: h, keys: toKeys(zs[i]), gap: i === 0 }));
+  });
+  return out;
+};
+const stageItems = (lv, si) => {
+  const L = LEVELS[lv];
+  if (si === 0) return single('a;sldkfja;sldkfj');
+  if (si === 1) return single(L.drill);
+  if (si === 2) return phraseItems(L.ph);
+  return phraseItems(L.ph.slice().reverse());
+};
+let AC = null;
+const beep = (freq, dur, type, vol, when) => {
+  try {
+    if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+    const t = AC.currentTime + (when || 0);
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + dur + 0.02);
+  } catch (e) {}
+};
+const SFX = {
+  ok: () => beep(1046, 0.05, 'triangle', 0.04),
+  bad: () => beep(150, 0.16, 'square', 0.04),
+  combo: () => [784, 988, 1318].forEach((f, i) => beep(f, 0.12, 'triangle', 0.06, i * 0.07)),
+  clear: () => [523, 659, 784, 1046].forEach((f, i) => beep(f, 0.25, 'triangle', 0.07, i * 0.11))
+};
+const AUTO_HINT = [1, 0, 1, 2];
+const setHTML = (el, html) => { if (el._html !== html) { el._html = html; el.innerHTML = html; } };
+const fmt = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+const starsFor = (ok, bad) => { const t = ok + bad; if (!t) return 0; const a = ok / t; return a >= 0.93 ? 3 : a >= 0.85 ? 2 : 1; };
+const ICON_SOUND = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"></path></svg>';
+const ICON_MUTE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><path d="M22 9l-6 6M16 9l6 6"></path></svg>';
+const HINT_OPTS = [['auto', '自動'], [0, '完整'], [1, '只看手指'], [2, '盲打']];
+
+const app = {
+  init() {
+    const d = load();
+    const levels = d.levels || {};
+    this.base = (d.days || {})[today()] || { secs: 0, ok: 0, bad: 0, f: {} };
+    this.sess = { secs: 0, ok: 0, bad: 0, f: {}, blind: [0, 0] };
+    this.lastT = 0;
+    this.streak = streakOf(d.days || {});
+    this.box = $('box');
+    this.state = { level: unlockedOf(levels), levels, sound: d.sound !== false, focused: false, hint: d.hint !== undefined ? d.hint : 'auto', stageStars: [0, 0, 0, 0], score: 0, overlay: null, ov: {}, ...this.freshStage(0) };
+    this.bind();
+    this.render();
+    setTimeout(() => this.focusBox(), 100);
+    this.timer = setInterval(() => {
+      const s = this.state;
+      if (!s.started || s.overlay || !s.focused || s.left <= 0) return;
+      this.sess.secs++;
+      if (this.sess.secs % 10 === 0) this.persist();
+      if (s.left - 1 <= 0) this.setState({ left: 0, elapsed: s.elapsed + 1 }, () => this.finishStage());
+      else this.setState({ left: s.left - 1, elapsed: s.elapsed + 1 });
+    }, 1000);
+    window.addEventListener('pagehide', () => this.persist());
+  },
+  setState(patch, cb) { Object.assign(this.state, patch); this.render(); if (cb) cb(); },
+  freshStage(stage) {
+    return { looked: null, hesitate: false, stage, item: 0, pos: 0, ok: 0, bad: 0, combo: 0, maxCombo: 0, wrongKey: null, msg: '', msgBad: false, started: false, left: STAGES[stage].secs, elapsed: 0 };
+  },
+  armHes() {
+    clearTimeout(this.hes);
+    this.hes = setTimeout(() => { if (!this.state.overlay) this.setState({ hesitate: true }); }, 2000);
+  },
+  answerLook(no) {
+    if (this.state.looked !== null) return;
+    this.focusBox();
+    this.sess.blind[1]++;
+    if (no) this.sess.blind[0]++;
+    this.setState({ looked: no, score: this.state.score + (no ? 200 : 0) }, () => this.persist());
+  },
+  persist() {
+    const d = load();
+    d.days = d.days || {};
+    const b = this.base, s = this.sess, f = {};
+    Object.keys(FINGERS).forEach((id) => {
+      const x = (b.f && b.f[id]) || [0, 0, 0], y = s.f[id] || [0, 0, 0];
+      if (x[0] + x[1] + y[0] + y[1]) f[id] = [x[0] + y[0], x[1] + y[1], x[2] + y[2]];
+    });
+    const bb = b.blind || [0, 0];
+    d.days[today()] = { secs: b.secs + s.secs, ok: b.ok + s.ok, bad: b.bad + s.bad, f, blind: [bb[0] + s.blind[0], bb[1] + s.blind[1]] };
+    d.levels = this.state.levels;
+    d.sound = this.state.sound;
+    d.hint = this.state.hint;
+    save(d);
+  },
+  finishStage() {
+    const s = this.state;
+    if (s.overlay) return;
+    this.ovAt = Date.now();
+    const stars = starsFor(s.ok, s.bad);
+    const stageStars = s.stageStars.slice();
+    stageStars[s.stage] = stars;
+    if (s.sound) SFX.clear();
+    const tot = s.ok + s.bad;
+    const base = { acc: tot ? Math.round((s.ok / tot) * 100) + '%' : '—', kpm: s.elapsed ? String(Math.round((s.ok / s.elapsed) * 60)) : '—', maxCombo: String(s.maxCombo) };
+    if (s.stage < STAGES.length - 1) {
+      const ov = { ...base, kicker: '第 ' + (s.stage + 1) + ' 段完成', title: STAGES[s.stage].label + ' 過關', stars, isStage: true, isLevel: false,
+        note: stars >= 2 ? '做得好！下一段：' + STAGES[s.stage + 1].label : '正確率比速度重要，下一段放慢一點：' + STAGES[s.stage + 1].label };
+      this.setState({ overlay: 'stage', ov, stageStars }, () => this.persist());
+    } else {
+      const lvStars = Math.round(stageStars.reduce((a, b) => a + b, 0) / STAGES.length);
+      const levels = { ...s.levels };
+      const id = s.level + 1;
+      levels[id] = Math.max(levels[id] || 0, lvStars);
+      const nextOpen = lvStars >= 2 && s.level < LEVELS.length - 1;
+      const ov = { ...base, nextLabel: nextOpen ? '開始 L' + (id + 1) : '再玩一次', kicker: '今天的 10 分鐘完成', title: 'L' + id + ' ' + LEVELS[s.level].name, stars: lvStars, isStage: false, isLevel: true,
+        note: '總分 ' + s.score + '。' + (nextOpen ? '下一關 L' + (id + 1) + ' 已解鎖！' : lvStars >= 2 ? '全部關卡完成，繼續保持！' : '拿到 2 顆星就能解鎖下一關，明天再挑戰。') };
+      this.setState({ overlay: 'level', ov, stageStars, levels }, () => this.persist());
+    }
+  },
+  cont() {
+    const s = this.state;
+    if (s.overlay === 'stage') this.setState({ overlay: null, ...this.freshStage(s.stage + 1) });
+    else if (s.overlay === 'level') {
+      const n = s.level < unlockedOf(s.levels) ? s.level + 1 : s.level;
+      this.setState({ level: n, overlay: null, stageStars: [0, 0, 0, 0], score: 0, ...this.freshStage(0) });
+    }
+    this.focusBox();
+  },
+  focusBox() { try { this.box.focus({ preventScroll: true }); } catch (e) {} },
+  goLevel(n) {
+    this.persist();
+    this.focusBox();
+    this.setState({ level: n, overlay: null, stageStars: [0, 0, 0, 0], score: 0, ...this.freshStage(0) });
+  },
+  handleKey(e) {
+    if (e.key === 'Tab') { e.preventDefault(); return; }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    let k = e.key;
+    const s = this.state;
+    if (k === 'Process' || k === 'Unidentified') { this.setState({ msg: '偵測到注音輸入法：請先按 Shift 切換成英文模式', msgBad: true }); return; }
+    if (s.overlay) {
+      if (k === ' ' || k === 'Enter') { e.preventDefault(); if (Date.now() - (this.ovAt || 0) > 700) this.cont(); }
+      else if (s.looked === null && (k === '1' || k === '2')) { e.preventDefault(); this.answerLook(k === '1'); }
+      return;
+    }
+    if (k.length !== 1) return;
+    e.preventDefault();
+    k = k.toLowerCase();
+    if (!KEYMAP[k] || s.left <= 0) return;
+    this.armHes();
+    const items = stageItems(s.level, s.stage);
+    const cur = items[s.item % items.length];
+    const want = cur.keys[s.pos];
+    const fid = KEYMAP[want][1];
+    const now = Date.now();
+    const dt = this.lastT ? Math.min(now - this.lastT, 3000) : 0;
+    this.lastT = now;
+    const f = this.sess.f[fid] || (this.sess.f[fid] = [0, 0, 0]);
+    if (k === want) {
+      f[0]++; f[2] += dt; this.sess.ok++;
+      const combo = s.combo + 1;
+      if (s.sound) { if (combo % 10 === 0) SFX.combo(); else SFX.ok(); }
+      const next = s.pos + 1 >= cur.keys.length ? { item: s.item + 1, pos: 0 } : { pos: s.pos + 1 };
+      const bonus = s.stage === 3 ? 2 : 1;
+      this.setState({ ...next, ok: s.ok + 1, combo, maxCombo: Math.max(s.maxCombo, combo), score: s.score + (10 + Math.floor(combo / 10) * 5) * bonus,
+        wrongKey: null, hesitate: false, started: true, msg: combo % 10 === 0 ? '連擊 ' + combo + '！' : '', msgBad: false });
+    } else {
+      f[1]++; this.sess.bad++;
+      if (s.sound) SFX.bad();
+      const pf = FINGERS[KEYMAP[k][1]], wf = FINGERS[fid];
+      this.setState({ bad: s.bad + 1, combo: 0, wrongKey: k, started: true, msgBad: true,
+        msg: '你按了 ' + KEYMAP[k][0] + '（' + pf.name + '的鍵），' + KEYMAP[want][0] + ' 要用' + wf.name });
+    }
+  },
+  bind() {
+    const box = this.box;
+    box.addEventListener('keydown', (e) => this.handleKey(e));
+    // 焦點不在打字區時（例如點到空白處），按鍵也照樣接收
+    document.addEventListener('keydown', (e) => {
+      if (e.target === box || e.target.closest('a, input')) return;
+      if (e.key === 'Enter' && e.target.closest('button')) return;
+      this.focusBox();
+      this.handleKey(e);
+    });
+    box.addEventListener('focus', () => { clearTimeout(this.blurT); this.armHes(); this.setState({ focused: true }); });
+    box.addEventListener('blur', () => {
+      clearTimeout(this.blurT);
+      this.blurT = setTimeout(() => { if (document.activeElement !== box) this.setState({ focused: false }); }, 400);
+    });
+    $('prevBtn').onclick = () => { const s = this.state; if (s.level > 0) this.goLevel(s.level - 1); };
+    $('nextBtn').onclick = () => { const s = this.state; if (s.level < unlockedOf(s.levels)) this.goLevel(s.level + 1); };
+    $('soundBtn').onclick = () => { this.setState({ sound: !this.state.sound }, () => this.persist()); this.focusBox(); };
+    $('skipBtn').onclick = () => { this.finishStage(); this.focusBox(); };
+    $('focusOverlay').onclick = () => this.focusBox();
+    $('seg').onclick = (e) => {
+      const b = e.target.closest('button[data-i]'); if (!b) return;
+      this.setState({ hint: HINT_OPTS[+b.dataset.i][0] }, () => this.persist()); this.focusBox();
+    };
+    $('overlay').onclick = (e) => {
+      const b = e.target.closest('[data-act]'); if (!b) return;
+      const a = b.dataset.act;
+      if (a === 'noLook') this.answerLook(true);
+      else if (a === 'didLook') this.answerLook(false);
+      else if (a === 'cont') this.cont();
+    };
+  },
+  render() {
+    const s = this.state;
+    const items = stageItems(s.level, s.stage);
+    const curItem = items[s.item % items.length];
+    const want = curItem.keys[s.pos];
+    const wantFinger = KEYMAP[want][1];
+    const mode = s.hint === 'auto' ? AUTO_HINT[s.stage] : s.hint;
+    const reveal = mode < 2 || s.hesitate || !!s.wrongKey;
+    const keyCls = (k) => {
+      const isT = k === want && !s.overlay && reveal;
+      const isW = k === s.wrongKey;
+      const c = 'k-' + FINGERS[KEYMAP[k][1]].type;
+      if (mode === 2 && !isT && !isW) return c + ' ghost';
+      return c + (mode === 1 && !(isT && s.hesitate) ? ' blank' : '') + (isT ? ' is-target' : '') + (isW ? ' is-wrong' : '');
+    };
+    const unlocked = unlockedOf(s.levels);
+    const wf = FINGERS[wantFinger];
+    const tot = s.ok + s.bad;
+
+    $('levelTitle').textContent = 'L' + (s.level + 1) + '　' + LEVELS[s.level].name;
+    $('prevBtn').disabled = s.level === 0;
+    $('nextBtn').disabled = s.level >= unlocked;
+    setHTML($('chips'), STAGES.map((x, i) =>
+      `<div class="chip ${i === s.stage ? 'is-on' : i < s.stage ? 'is-done' : ''}">${i + 1} ${x.label}<span class="st">${s.stageStars[i] ? '★'.repeat(s.stageStars[i]) : ''}</span></div>`).join(''));
+    $('streakTxt').textContent = '連續 ' + this.streak + ' 天';
+    $('timeLeft').textContent = fmt(s.left);
+    setHTML($('soundBtn'), s.sound ? ICON_SOUND : ICON_MUTE);
+    $('soundBtn').setAttribute('aria-label', s.sound ? '關閉音效' : '開啟音效');
+    $('combo').textContent = String(s.combo);
+    $('combo').className = 'combo' + (s.combo >= 10 ? ' hot' : '');
+    $('score').textContent = String(s.score);
+    $('accuracy').textContent = tot ? Math.round((s.ok / tot) * 100) + '%' : '—';
+    $('speed').textContent = s.elapsed >= 5 ? String(Math.round((s.ok / s.elapsed) * 60)) : '—';
+    setHTML($('seg'), HINT_OPTS.map(([v, label], i) =>
+      `<button type="button" data-i="${i}" class="${s.hint === v ? 'is-on' : ''}" aria-pressed="${s.hint === v}">${label}</button>`).join(''));
+
+    let line = '';
+    for (let i = 0; i < 8; i++) {
+      const it = items[(s.item + i) % items.length];
+      const chars = it.keys.map((k, j) => {
+        const st = i > 0 ? 'c-todo' : j < s.pos ? 'c-done' : j === s.pos ? 'c-cur' : 'c-todo';
+        return `<span class="${k === ' ' && st === 'c-todo' ? 'c-sp' : st}">${k === ' ' ? '·' : KEYMAP[k][0]}</span>`;
+      }).join('');
+      line += `<div class="ch ${i === 0 ? 'is-cur' : ''}${it.gap && i > 0 ? ' gap' : ''}"><div class="han">${esc(it.han)}</div><div class="zys">${chars}</div></div>`;
+    }
+    setHTML($('line'), line);
+
+    this.box.placeholder = !s.focused ? '點這裡開始・請先切換成英文輸入（Shift）'
+      : reveal ? '下一鍵：' + (want === ' ' ? '空白鍵' : KEYMAP[want][0]) + '・' + wf.name : '盲打中：先回想位置，停 2 秒才給提示';
+    const msg = s.msg || (s.focused && !s.started
+      ? (s.stage === 0 ? '先摸到 ㄑ（F）和 ㄨ（J）上的小凸點，眼睛只看螢幕' : '想不起位置就看螢幕上的鍵盤，不要低頭')
+      : (mode === 2 && s.hesitate ? '提示：' + (want === ' ' ? '空白鍵' : KEYMAP[want][0]) + ' 用' + wf.name : ''));
+    $('message').textContent = msg;
+    $('message').style.color = s.msgBad ? '#A62D2D' : '#B85A0E';
+
+    setHTML($('kb'), ROWS.map(([ks, indent]) =>
+      `<div style="display: flex; gap: 7px; padding-left: ${indent}">` +
+      ks.split('').map((k) => `<div class="key ${keyCls(k)}"><span class="zy">${KEYMAP[k][0]}</span><span class="lt">${esc(k.toUpperCase())}</span></div>`).join('') +
+      '</div>').join('') +
+      `<div style="display: flex; padding-left: 40px"><div class="key ${keyCls(' ')}" style="width: 380px"><span class="zy" style="font-size: 15px">一聲（空白鍵）</span></div></div>`);
+
+    const pill = (id) => `<div class="finger f-${FINGERS[id].type}${id === wantFinger && !s.overlay && reveal ? ' is-on' : ''}">${FINGERS[id].name.replace('手', '')}</div>`;
+    setHTML($('fingers'), ['L5', 'L4', 'L3', 'L2'].map(pill).join('') +
+      `<div class="finger f-thumb${wantFinger === 'T' && !s.overlay && reveal ? ' is-on' : ''}" style="min-width: 100px">拇指</div>` +
+      ['R2', 'R3', 'R4', 'R5'].map(pill).join(''));
+
+    $('focusOverlay').hidden = !(!s.focused && !s.overlay);
+    $('focusTitle').textContent = s.started ? '已暫停・按一下畫面繼續' : '按一下畫面開始';
+
+    const ovEl = $('overlay');
+    ovEl.hidden = !s.overlay;
+    if (s.overlay) {
+      const ov = s.ov;
+      const stars = [1, 2, 3].map((n) => `<svg width="52" height="52" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="${n <= (ov.stars || 0) ? '#E8A317' : '#E4E2DB'}"></path></svg>`).join('');
+      const stat = (l, v) => `<div style="background: #F7F6F2; border-radius: 12px; padding: 12px"><div style="font-size: 13px; color: #5E6168">${l}</div><div style="font-family: Inter, sans-serif; font-size: 24px; font-weight: 700">${esc(v)}</div></div>`;
+      const look = s.looked === null
+        ? `<div style="width: 100%; border-top: 1px solid #E4E2DB; padding-top: 16px; display: flex; flex-direction: column; gap: 10px; align-items: center">
+<div style="font-size: 17px; font-weight: 700">誠實回答：這段有低頭看鍵盤嗎？</div>
+<div style="display: flex; gap: 10px"><button type="button" class="btn btn-dark" data-act="noLook">完全沒看（按 1，+200 分）</button><button type="button" class="btn btn-light" data-act="didLook">有看（按 2）</button></div></div>`
+        : `<div style="font-size: 16px; font-weight: 700; color: ${s.looked ? '#B85A0E' : '#3E4148'}">${s.looked ? '+200 分！眼睛離開鍵盤了' : '沒關係，下一段試著只看螢幕上的鍵盤'}</div>`;
+      const btns = ov.isLevel
+        ? `<button type="button" class="btn btn-dark" data-act="cont">${esc(ov.nextLabel)}（空白鍵）</button><a href="result.html" class="btn btn-light">看今日結果</a>`
+        : `<button type="button" class="btn btn-dark" data-act="cont">下一段（空白鍵）</button>`;
+      setHTML(ovEl, `<div role="dialog" aria-label="${esc(ov.title)}" style="width: 520px; background: #FFFFFF; border: 1px solid #E4E2DB; border-radius: 24px; padding: 36px 40px; box-shadow: 0 20px 60px rgba(0,0,0,.12); display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center">
+<div style="font-size: 15px; color: #5E6168; font-weight: 500">${esc(ov.kicker)}</div>
+<h2 style="margin: 0; font-size: 32px; font-weight: 900">${esc(ov.title)}</h2>
+<div style="display: flex; gap: 8px">${stars}</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%">${stat('正確率', ov.acc)}${stat('鍵/分', ov.kpm)}${stat('最高連擊', ov.maxCombo)}</div>
+<div style="font-size: 15px; color: #3E4148; line-height: 1.6">${esc(ov.note)}</div>
+${look}
+<div style="display: flex; gap: 12px">${btns}</div></div>`);
+    }
+  }
+};
+app.init();
+</script>
+</body>
+</html>
